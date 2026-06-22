@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signing you in...</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrapper">
+  <h2>Signing you in...</h2>
+  <p style="text-align:center;color:#6b7280;">Please wait, completing Google sign-in.</p>
+</div>
+
+<script src="js/config.js"></script>
+<script>
+  (async function () {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    if (!token) {
+      window.location.href = "login.html?error=google_failed";
+      return;
+    }
+
+    localStorage.setItem("token", token);
+    try {
+      const data = await apiRequest("/auth/me");
+      localStorage.setItem("user", JSON.stringify(data.user));
+      window.location.href = data.user.role === "admin" ? "admin.html" : "index.html";
+    } catch (err) {
+      window.location.href = "login.html?error=google_failed";
+    }
+  })();
+</script>
+</body>
+</html>
