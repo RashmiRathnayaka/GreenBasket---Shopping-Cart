@@ -1,5 +1,5 @@
 // Base URL of the backend API. Change this if you deploy the backend elsewhere.
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://green-basket-shopping-cart--rashmipra02.replit.app/api";
 
 // ---------- Token / session helpers ----------
 function saveSession(token, user) {
@@ -74,7 +74,9 @@ function formatPrice(value) {
 
 function resolveImageUrl(imagePath) {
   if (!imagePath) return "images/placeholder.png";
-  return imagePath.startsWith("http") ? imagePath : `http://localhost:5000${imagePath}`;
+  return imagePath.startsWith("http")
+    ? imagePath
+    : `https://green-basket-shopping-cart--rashmipra02.replit.app${imagePath}`;
 }
 
 // ---------- Render navbar cart count on every page ----------
