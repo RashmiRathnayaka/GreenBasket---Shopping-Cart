@@ -1,4 +1,3 @@
 node_modules/
 .env
-backend/uploads/products/*
-!backend/uploads/products/.gitkeep
+
